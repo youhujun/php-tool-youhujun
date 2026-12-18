@@ -6,8 +6,8 @@
  * @Author: youhujun youhu8888@163.com
  * @Date: 2026-03-15 23:49:39
  * @LastEditors: youhujun youhu8888@163.com & xueer
- * @LastEditTime: 2026-08-11 16:10:01
- * @FilePath: \youhu-laravel-api-13d:\wwwroot\PHP\Components\Tool\youhujun\php-tool-youhujun\src\App\Services\V1\Es\EsFacadeService.php
+ * @LastEditTime: 2026-12-18 08:14:19
+ * @FilePath: \wwwroot\Components\Tool\youhujun\php-tool-youhujun\src\App\Services\V1\Es\EsFacadeService.php
  * Copyright (C) 2026 youhujun. All rights reserved.
  */
 
@@ -16,6 +16,7 @@ namespace YouHuJun\Tool\App\Services\V1\Es;
 use App\Attributes\Common\DocNote;
 use App\Attributes\Common\DocParams;
 use YouHuJun\Tool\App\Exceptions\CommonException;
+
 
 /**
  * @see \YouHuJun\Tool\App\Facades\V1\Es\EsFacade
@@ -38,12 +39,8 @@ class EsFacadeService
 	#[DocNote('数据同步钩子（闭包）')]
     private ?\Closure $syncHook = null;
 
-	#[DocNote('数据同步接口实现类实例')]
-    private ?EsDataSyncContract $syncContract = null;
-
-    
     #[DocParams('构造函数（初始化ES配置）', ['esHost' => ['type' => 'string', 'note' => 'ES服务地址'], 'esUser' => ['type' => 'string|null', 'note' => 'ES认证账号'], 'esPass' => ['type' => 'string|null', 'note' => 'ES认证密码'], 'return' => ['type' => 'void']])]
-    public function __construct(string $esHost = 'http://127.0.0.1:9200', string $esUser = null, string $esPass = null)
+    public function __construct(string $esHost = 'http://127.0.0.1:9200', ?string $esUser = null, ?string $esPass = null)
     {
         // 去除末尾斜杠，避免URL拼接错误
         $this->esHost = rtrim($esHost, '/');
@@ -69,8 +66,6 @@ class EsFacadeService
 
         $url = "{$this->esHost}/{$index}";
         $response = http_head($url, $this->headers);
-
-
 
         //成功
         //HTTP/1.1 200 OKX-elastic-product: Elasticsearchcontent-type: application/json; charset=UTF-8content-length: 1057
