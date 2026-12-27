@@ -5,7 +5,7 @@
  * @Author: youhujun youhu8888@163.com
  * @Date: 2026-01-14 16:36:58
  * @LastEditors: youhujun youhu8888@163.com
- * @LastEditTime: 2026-01-14 16:36:58
+ * @LastEditTime: 2026-12-27 12:00:00
  * @FilePath: App\Services\V1\Utils\Snowflake\SnowflakeFacadeService.php
  * Copyright (C) 2026 youhujun. All rights reserved.
  */
@@ -69,8 +69,16 @@ class SnowflakeFacadeService
             ? strtotime($startTime) * 1000
             : strtotime(date('Y-m-d')) * 1000;
 
-        $snowflake = new Snowflake($machineId);
+        // Snowflake 构造函数签名：__construct(int $datacenter = -1, int $workerId = -1)
+        // 将 machineId 作为 workerId 传入（datacenter 固定 0），避免 workerId 随机
+        $snowflake = new Snowflake(0, $machineId);
         $snowflake->setStartTimeStamp($startTimeStamp);
+
+        // 使用默认的随机序列号解析器（RandomSequenceResolver）
+        // 说明：分片算法为 uid % 总分片数，取雪花ID的低位（序列号）。
+        // 低并发场景下自增序列号会"跨毫秒归零"导致所有数据落同一分片，
+        // 随机序列号能让数据在任意时刻都相对均匀地散落到各分片。
+        // 无需额外 setSequenceResolver，保持默认即可。
 
         return $snowflake;
     }
