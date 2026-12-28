@@ -222,11 +222,9 @@ if (!function_exists('is_serialized')) {
 		}
 	}
 
+	if (!function_exists('check_number')) {
 
-	// ID合法性检查
-	if (!function_exists('check_id')) {
-
-		#[DocParams('检查ID是否为纯数字，有效返回自身，无效返回0', ['id' => ['type' => 'mixed', 'note' => '待检查ID'], 'return' => ['type' => 'int', 'note' => '有效ID返回自身，无效返回0']])]
+		#[DocParams('检查是否为纯数字，有效返回自身，无效返回0', ['id' => ['type' => 'mixed', 'note' => '待检查ID'], 'return' => ['type' => 'int', 'note' => '有效ID返回自身，无效返回0']])]
 		function check_id(mixed $id): int
 		{
 			// 简化正则 + 强制转整型，更严谨
