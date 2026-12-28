@@ -1,11 +1,14 @@
 
 # php-tool-youhujun 助手函数文档
 
+> 位于组件包 `src\config\` 目录，compsoer配置files自动加载。
+
+
 ## 内置助手函数
 
 ### curl_helper.php
 
-/src/config/curl_helper.php
+>/src/config/curl_helper.php
 
 | 函数名称 | 参数说明 | 返回值说明 | 函数作用说明 |
 | ---- | ---- | ---- | ---- |
@@ -17,7 +20,7 @@
 
 ### tool_helper.php
 
-/src/config/tool_helper.php
+>/src/config/tool_helper.php
 
 | 函数名称 | 参数说明 | 返回值说明 | 函数作用说明 |
 | ---- | ---- | ---- | ---- |
